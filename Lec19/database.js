@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 async function main() {
    
-  await mongoose.connect("mongodb+srv://patrapriyom_db_user:m4SR4aNR230G2FLL@firstdb.8tmibf1.mongodb.net/Instagram");
+  await mongoose.connect("mongodb+srv://patrapriyom_db_user:<db_password>@firstdb.8tmibf1.mongodb.net/Instagram");
   
 }
 
