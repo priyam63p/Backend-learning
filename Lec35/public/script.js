@@ -30,7 +30,7 @@ socket.on("offer", handleIncomingOffer);
 socket.on("answer", handleAnswer);
 socket.on("candidate", handleCandidate);
 
-// 1. Start Camera
+//Start Camera
 startBtn.onclick = async () => {
   try {
     localStream = await navigator.mediaDevices.getUserMedia({
@@ -46,7 +46,7 @@ startBtn.onclick = async () => {
   }
 };
 
-// 2. Start Call (Caller)
+//Start Call (Caller)
 callBtn.onclick = () => {
   pc = new RTCPeerConnection({ iceServers });
   hangupBtn.disabled = false;
@@ -79,13 +79,13 @@ callBtn.onclick = () => {
     .catch((err) => console.error("Offer error:", err));
 };
 
-// 3. Handle incoming offer (Callee)
+//Handle incoming offer (Callee)
 function handleIncomingOffer(offer) {
   currentOffer = offer;
   incomingCallDiv.classList.remove("hidden");
 }
 
-// 4. Accept incoming call (Callee)
+// Accept incoming call (Callee)
 acceptBtn.onclick = async () => {
   if (!currentOffer) return;
 
@@ -139,27 +139,27 @@ acceptBtn.onclick = async () => {
   currentOffer = null;
 };
 
-// 5. Reject incoming call
+//Reject incoming call
 rejectBtn.onclick = () => {
   currentOffer = null;
   incomingCallDiv.classList.add("hidden");
 };
 
-// 6. Handle answer (Caller)
+//Handle answer (Caller)
 function handleAnswer(answer) {
   if (pc) {
     pc.setRemoteDescription(answer);
   }
 }
 
-// 7. Handle ICE candidates
+//Handle ICE candidates
 function handleCandidate(candidate) {
   if (pc) {
     pc.addIceCandidate(new RTCIceCandidate(candidate));
   }
 }
 
-// 8. End Call
+// End Call
 hangupBtn.onclick = () => {
   // Close peer connection
   if (pc) {
