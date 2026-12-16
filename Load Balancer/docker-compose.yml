@@ -8,8 +8,6 @@ services:
     depends_on:
       - server1
       - server2
-      - server3
-
   server1:
     build: ./server
     env_file:
@@ -19,7 +17,7 @@ services:
       SERVER_NAME: "First server"
     ports:
       - "5001:7000"
-
+    
   server2:
     build: ./server
     env_file:
@@ -30,12 +28,4 @@ services:
     ports:
       - "5002:7000"
 
-  server3:
-    build: ./server
-    env_file:
-      - ./server/.env
-    environment:
-      PORT: "7000"
-      SERVER_NAME: "Third server"
-    ports:
-      - "5003:7000"
+ 
